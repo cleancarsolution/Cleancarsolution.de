@@ -3,20 +3,11 @@
 import { stagger, useAnimate } from 'motion/react';
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { logoSizes, type BrandLogo } from '@/content/brands';
 import { cn } from '@/lib/cn';
 import { EASE_IN_OUT_QUART, EASE_OUT_EXPO } from '@/lib/motion';
 import { useHero } from './HeroStage';
 import styles from './hero.module.css';
-
-export interface BrandLogo {
-  /** Name des Herstellers (Alt-Text). */
-  name: string;
-  src: string;
-  width: number;
-  height: number;
-  /** Höhe relativ zur Logoreihe (Standard 1) – breite oder sehr kräftige Marken kleiner, damit sie nicht größer wirken. */
-  scale?: number;
-}
 
 /** Höchste Logohöhe in px (Reihe ab xl, 5,5rem) – Grundlage für `sizes`. */
 const LOGO_MAX_HEIGHT = 88;
@@ -266,8 +257,7 @@ export function HeroCopy({ children, scene, films, line, className }: HeroCopyPr
                   alt={logo.name}
                   width={logo.width}
                   height={logo.height}
-                  // größte Breite (ab xl), auf 10 px aufgerundet
-                  sizes={`${Math.ceil((LOGO_MAX_HEIGHT * (logo.scale ?? 1) * logo.width) / logo.height / 10) * 10}px`}
+                  sizes={logoSizes(logo, LOGO_MAX_HEIGHT)}
                   quality={90}
                   className="h-[calc(var(--logo-h)*var(--logo-scale,1))] w-auto"
                   style={logo.scale ? ({ '--logo-scale': logo.scale } as CSSProperties) : undefined}

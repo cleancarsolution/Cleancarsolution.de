@@ -43,8 +43,6 @@ export const site = {
   /** TODO(Kunde): Öffnungszeiten liefern – bis dahin wird der Hinweis angezeigt. */
   openingHours: null as null | ReadonlyArray<{ days: string; hours: string }>,
   appointmentNote: 'Termine nach Vereinbarung',
-  /** Produkte, mit denen laut Banner gearbeitet wird. */
-  brands: ['SONAX', '3M', "Meguiar's"],
 } as const;
 
 export type Site = typeof site;

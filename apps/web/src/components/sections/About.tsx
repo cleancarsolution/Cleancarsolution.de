@@ -2,7 +2,8 @@ import { site } from '@ccs/shared';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { about } from '@/content/about';
-import { Brands } from './about/Brands';
+import { brandLogos } from '@/content/brands';
+import { BrandLogos } from './about/BrandLogos';
 import { Facts } from './about/Facts';
 import { Pillars } from './about/Pillars';
 import { Statement } from './about/Statement';
@@ -11,7 +12,7 @@ import { StudioBand } from './about/StudioBand';
 /**
  * Über uns (#ueber-uns) – editorialer Auftakt:
  * Statement, das beim Scrollen Wort für Wort ausgeleuchtet wird → Claim als drei Säulen
- * → cinematisches Filmband (Studio-Video) → Datenblatt-Zeile → Produktmarken.
+ * → cinematisches Filmband (Studio-Video) → Datenblatt-Zeile → „Wir arbeiten mit Produkten von“ mit Logo-Laufband.
  */
 export function About() {
   return (
@@ -49,7 +50,11 @@ export function About() {
 
         <Facts facts={about.facts} className="mt-4 sm:mt-6" />
 
-        <Brands label={about.brandsLabel} brands={site.brands} className="mt-10 lg:mt-12" />
+        <BrandLogos
+          logos={brandLogos}
+          label={about.brandsLabel}
+          className="mt-16 sm:mt-20 lg:mt-24"
+        />
       </Container>
     </section>
   );

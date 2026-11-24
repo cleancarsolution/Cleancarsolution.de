@@ -26,12 +26,13 @@ export const reviews = {
   newTab: '(öffnet Google in neuem Tab)',
   /**
    * Bis Google die Business Profile API freischaltet: echte Rezensionen aus dem Google-Profil, von Hand übernommen
-   * (Stand 8. November 2026, Gesamtnote 5,0 aus 53 Rezensionen). Ohne Datum – Google zeigt nur „vor x Wochen“.
+   * (Stand 8. November 2026, Gesamtnote 5,0; Anzahl am 24. November auf 54 Rezensionen aktualisiert). Ohne Datum –
+   * Google zeigt nur „vor x Wochen“.
    * Sobald die API Daten liefert, werden diese Angaben nicht mehr angezeigt.
    */
   preview: {
     rating: 5,
-    total: 53,
+    total: 54,
     reviews: [
       {
         id: 'louise-b',

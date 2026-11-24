@@ -31,6 +31,6 @@ export const about = {
     { value: '0 €', label: 'Beratung & Fahrzeuganalyse' },
     { value: '6', label: 'Leistungen unter einem Dach' },
   ],
-  /** Zeile über den Produkt-Wortmarken (Marken selbst: `site.brands`). */
+  /** Überschrift über dem Logo-Laufband der Hersteller (Logos: `content/brands.ts`). */
   brandsLabel: 'Wir arbeiten mit Produkten von',
 } as const;

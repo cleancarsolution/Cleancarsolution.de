@@ -6,7 +6,8 @@
 ## 1. Markenkern
 
 **Clean Car Solution – Professional Car Care, Düsseldorf.** Claim: _„Erfahrung. Vertrauen. Exzellenz.“_
-Positionierung: Handarbeit statt Waschstraße, „Klasse statt Masse“, Premium-Produkte (SONAX, 3M, Meguiar's),
+Positionierung: Handarbeit statt Waschstraße, „Klasse statt Masse“, Premium-Produkte (ServFaces, Koch-Chemie,
+Labocosmetica, 3D),
 hygienische Innenraumreinigung mit Trockendampf. Zielgruppe: Besitzer hochwertiger Fahrzeuge.
 
 **Gestaltungsidee:** _Nachtstudio._ Das eigene Video zeigt eine schwarze Limousine im dunklen, nebligen Studio,
@@ -94,7 +95,7 @@ Regeln:
 | `RevealText`   | Headline Wort für Wort aus Masken (`immediate` für Hero)               |
 | `Sparkle`      | Vierzackiger Funkel-Stern aus dem Logo – Mikro-Ornament                |
 | `icons`        | Linien-Icons 1,5 px (inkl. Instagram/TikTok/WhatsApp)                  |
-| `MarqueeTrack` | Laufband-Spur, bremst beim Überfahren weich ab (Leistungs-Laufband) |
+| `MarqueeTrack` | Laufband-Spur, bremst beim Überfahren weich ab (Leistungs-Laufband, Logo-Laufband in „Über uns“). Tempo: 48 s je Spur – `--marquee-duration` am Element greift nicht, weil `--animate-marquee` schon in `@theme` (`:root`) aufgelöst wird |
 | `SnapSlider`   | `useSnapSlider` + `SliderControls`: waagrechter Slider mit Einrasten, Fortschrittslinie (Sky → Royal) und Pfeil-Knöpfen – Einblick und Kundenstimmen |
 | `brand/Logo`   | `variant="color"` (Originalfarben wie beim Kunden – nur auf Hell) / `"light"` (weißes Auto, auf Navy) / `"blue"` (blaues Auto auf Dunkel), `showWordmark`. `data-part` je Pfad für CSS-Animationen |
 | `brand/logo-files` | Die Logo-Dateien des Kunden in der Hell-Fassung, transparent und frei auf dem dunklen Grund: Header auf dem Smartphone nur Auto und Wellen, ab sm Auto und Schriftzug nebeneinander, Footer untereinander |
@@ -157,8 +158,9 @@ Kontaktformular die Leistung vor und scrollt hin), `lib/motion.ts` (Easing/Dauer
 - Jedes Video: stumm, Schleife, lädt erst kurz vor Sichtbarkeit, pausiert außerhalb des Viewports, Pause/Play sichtbar.
 - Overlays: Verläufe aus `ink-950` für Lesbarkeit, feines Korn (`bg-grain`, Deckkraft 0,05–0,1).
 - Immer `next/image` mit korrektem `sizes`; Hero-Medien mit Priorität, alles andere lazy.
-- Herstellerlogos (`/images/marken/`, Liste in `content/hero.ts` → `productLine.logos`): hell auf transparent, eng auf
-  das Logo beschnitten (4 px Rand) – sie stehen über dem dunklen Banner-Film. Dunkle Schrift wird weiß, Markenfarben
+- Herstellerlogos (`/images/marken/`, Liste in `content/brands.ts` → `brandLogos`; laufen in der Produktszene des Hero
+  und im Logo-Laufband in „Über uns“): hell auf transparent, eng auf
+  das Logo beschnitten (4 px Rand) – sie stehen auf dunklem Grund. Dunkle Schrift wird weiß, Markenfarben
   bleiben. Reihenfolge: ServFaces, Koch-Chemie, Labocosmetica #Derma Cleaner, 3D. `servfaces.png` ist aus dem
   Etikettfoto `SF.png` freigestellt (Helligkeit als Deckkraft); `koch-chemie.png` kommt aus `KochChemie_Experts.png`
   (schon transparent): Navy-Schriftzug weiß, Gold und Orange unverändert; `labocosmetica-derma.png` (Gold) und
@@ -187,7 +189,10 @@ Header (fixiert, Logo, Mega-Dropdown „Leistungen“ mit Video-Bühne) und Foot
 `public/partner/pkw-schmiede-light.svg`).
 
 Die eine Idee je Sektion (Auswahl):
-- **Über uns:** Filmband – das Studio-Video öffnet sich beim Scrollen wie eine Blende.
+- **Über uns:** Filmband – das Studio-Video öffnet sich beim Scrollen wie eine Blende. Zum Schluss mittig die
+  Überschrift „Wir arbeiten mit Produkten von“ (`text-display-sm`) und darunter das Logo-Laufband der Hersteller
+  (`about/BrandLogos`): ohne Rahmen und Linien, Ränder weich ausgeblendet, bremst beim Überfahren; bei „Bewegung
+  reduzieren“ eine ruhige, mittige Reihe. Keine Marken als Text mehr.
 - **Hygiene:** „Klarsicht“ – Trockendampf-Video, links Milchglas („Sauber“), rechts klar („Hygienisch“); die
   Trennlinie wischt sich einmal frei und lässt sich ziehen (Maus, Touch, Pfeiltasten).
 - **Einblick:** Kontaktabzug als Slider – Reels (4 : 5) zwischen Haarlinien, Vorschau von Instagram, ein Klick
