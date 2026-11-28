@@ -110,7 +110,8 @@ function Quote({ review }: { review: Review }) {
 }
 
 /**
- * 07 — KUNDENSTIMMEN. Die Gesamtnote aus dem Google-Profil als Lichtleiste: Die fünf Sterne schalten sich beim
+ * KUNDENSTIMMEN – steht in „Über uns“ direkt unter den drei Säulen, daher Funkel-Stern statt Abschnittsnummer.
+ * Die Gesamtnote aus dem Google-Profil als Lichtleiste: Die fünf Sterne schalten sich beim
  * Hineinscrollen nacheinander ein wie die LED-Leisten im Studio. Darunter die neuesten Rezensionen im Slider
  * zwischen Haarlinien wie im Einblick, zum Schluss der Pflichthinweis und die Wege zu Google. Ohne Daten nur
  * Überschrift und Links.
@@ -129,7 +130,7 @@ export async function Reviews() {
       <Container>
         <header className="grid grid-cols-12 gap-x-5 lg:gap-x-8">
           <div className="col-span-12 lg:col-span-7">
-            <Eyebrow index="07">{reviews.eyebrow}</Eyebrow>
+            <Eyebrow sparkle>{reviews.eyebrow}</Eyebrow>
             <h2 id="kundenstimmen-title" className="mt-6 text-display-lg font-medium text-balance">
               <RevealText text={reviews.title} />
             </h2>

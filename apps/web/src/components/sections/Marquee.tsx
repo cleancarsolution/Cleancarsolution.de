@@ -1,24 +1,11 @@
-import { services } from '@ccs/shared';
 import { Sparkle } from '@/components/ui/Sparkle';
-import { marquee } from '@/content/hero';
+import { marquee, serviceLineup } from '@/content/hero';
 import { MarqueeTrack } from '@/components/ui/MarqueeTrack';
-
-interface Item {
-  /** Obere Bannerzeile – Sky, leicht. */
-  top: string;
-  /** Untere Bannerzeile – Weiß, kräftig. */
-  bottom?: string;
-}
-
-const items: Item[] = [
-  ...services.map((service) => ({ top: service.eyebrow, bottom: service.title })),
-  ...marquee.extras.map((word) => ({ top: word })),
-];
 
 function Track() {
   return (
     <ul aria-hidden className="flex shrink-0 items-center">
-      {items.map((item, index) => (
+      {serviceLineup.map((item, index) => (
         <li key={`${item.top}-${item.bottom ?? ''}`} className="flex items-center whitespace-nowrap">
           <span className="font-light text-sky-400">{item.top}</span>
           {item.bottom ? (
@@ -42,7 +29,9 @@ function Track() {
  * Zwei identische Spuren für die nahtlose Schleife; Screenreader bekommen eine einfache Aufzählung.
  */
 export function Marquee() {
-  const spoken = items.map((item) => [item.top, item.bottom].filter(Boolean).join(' ')).join(', ');
+  const spoken = serviceLineup
+    .map((item) => [item.top, item.bottom].filter(Boolean).join(' '))
+    .join(', ');
 
   return (
     <div className="relative overflow-hidden border-y border-line bg-ink-950">

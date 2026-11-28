@@ -1,7 +1,8 @@
 import type { ReviewSummary } from '@/lib/google-reviews';
 
 /**
- * 07 — Kundenstimmen: Gesamtnote und die neuesten Rezensionen aus dem Google-Unternehmensprofil.
+ * Kundenstimmen (in „Über uns“ unter den drei Säulen): Gesamtnote und die neuesten Rezensionen aus dem
+ * Google-Unternehmensprofil.
  * Daten: `lib/google-reviews.ts` (alle 6 Stunden neu) · Links zu Google: `site.reviews` in @ccs/shared.
  */
 export const reviews = {
