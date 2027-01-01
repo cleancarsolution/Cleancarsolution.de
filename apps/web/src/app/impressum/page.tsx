@@ -16,7 +16,7 @@ export default function ImpressumPage() {
       <p>
         Cleancarsolution
         <br />
-        Julia Milena Mertens
+        Melanie Coenen
         <br />
         Himmelgeister Str. 35
         <br />
@@ -25,7 +25,7 @@ export default function ImpressumPage() {
       <p>
         <strong>Vertreten durch:</strong>
         <br />
-        Julia Milena Mertens
+        Melanie Coenen
       </p>
       <p>
         <strong>Kontakt:</strong>
